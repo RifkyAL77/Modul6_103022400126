@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
+using static System.Net.WebRequestMethods;
 
 namespace Modul6_103022400126
 {
@@ -14,6 +16,8 @@ namespace Modul6_103022400126
         {
             Random random = new Random();
             this.id = random.Next(10000, 100000);
+            Debug.Assert(username != null, "Nama tidak boleh Null");
+            Debug.Assert(username.Length <= 100, "Nama tidak boleh lebih dari 100 kata");
             this.name = username;
             this.uploadedTracks = new List<SayaMusicTrack>();
 
@@ -31,7 +35,9 @@ namespace Modul6_103022400126
 
         public void AddTrack(SayaMusicTrack track)
         {
-            uploadedTracks.Add(track);
+            Debug.Assert(track != null, "track gak boleh kosong! ");
+                uploadedTracks.Add(track);
+
         }
 
         public void PrintAllTracks()

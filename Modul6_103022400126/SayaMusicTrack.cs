@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Diagnostics;
 
 namespace Modul6_103022400126
 {
@@ -12,6 +13,8 @@ namespace Modul6_103022400126
     
     public SayaMusicTrack(String title)
         {
+            Debug.Assert(title != null, "Judul tidak boleh Null");
+            Debug.Assert(title.Length <= 200, "Title tidak boleh lebih dari 200 kata");
             this.title = title;
 
             Random random = new Random();
@@ -22,7 +25,18 @@ namespace Modul6_103022400126
 
         public void IncreasePlayCount(int count)
         {
-            this.playCount++;
+            Debug.Assert(count <= 25000000, "Input Penambahan Maksimal 25 JT");
+
+
+            try
+            {
+                checked {
+                    this.playCount++;
+                }
+            } catch (OverflowException)
+            {
+                Console.WriteLine("Terjadi Overflow pada playCount");
+            }
         }
 
         public int getPlayCount()

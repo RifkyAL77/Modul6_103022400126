@@ -7,6 +7,7 @@ class Program
     {
         try
         {
+            Console.WriteLine("Pengujian Normal");
             SayaMusicUser user = new SayaMusicUser("Rifky");
 
             SayaMusicTrack t1 = new SayaMusicTrack("Cancer");
@@ -20,6 +21,7 @@ class Program
             SayaMusicTrack t9 = new SayaMusicTrack("The lazy song");
             SayaMusicTrack t10 = new SayaMusicTrack("Treasure");
 
+
             t1.IncreasePlayCount(100);
             user.AddTrack(t1);
             user.AddTrack(t2);
@@ -32,10 +34,25 @@ class Program
             user.AddTrack(t9);
             user.AddTrack(t10);
             user.PrintAllTracks();
+
+            Console.WriteLine("=======================");
+            Console.WriteLine("Pengujian Overflow");
+
+            SayaMusicTrack laguOverFlow = new SayaMusicTrack("Imagine Dragon");
+            for (int i = 0; i < 250; i++)
+            {
+                laguOverFlow.IncreasePlayCount(250000000);
+            }
+            laguOverFlow.PrintTrackDetails();
+
+            Console.WriteLine("=======================");
+
+          
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.ToString());
+            Console.WriteLine(ex.Message);
         }
+       
     }
 }
